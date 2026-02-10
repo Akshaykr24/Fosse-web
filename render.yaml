@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: chemicals-api
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.8
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+
+  - type: web
+    name: chemicals-web
+    env: static
+    plan: free
+    rootDir: frontend-web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: VITE_API_URL
+        value: https://chemicals-api.onrender.com/api/
